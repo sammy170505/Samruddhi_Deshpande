@@ -43,7 +43,7 @@ function App() {
             path="/education-experience"
             element={<EducationExperience />}
           />
-          <Route path="/honors-awards" element={<HonorsAwards />} />{" "}
+          {/* <Route path="/honors-awards" element={<HonorsAwards />} />{" "} */}
           {/* New Route */}
           <Route path="/project" element={<Projects />} />
           <Route path="/resume" element={<Resume />} />
