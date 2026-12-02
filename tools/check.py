@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import re
 import yaml
+import hashlib
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'dist'
@@ -55,6 +56,17 @@ for phrase in ['Trust, Then Glitch','2027 IEEE','97.9%','92.03%','MATE attack','
 for path in OUT.rglob('*'):
     if path.suffix in ['.zip','.docx','.pptx']:errors.append('Private/source archive in public output: '+path.name)
 if not (OUT/'assets/Samruddhi_Deshpande_CV.pdf').exists():errors.append('Missing public CV')
+source_cv=ROOT/'site/assets/Samruddhi_Deshpande_CV.pdf'
+if hashlib.sha256(source_cv.read_bytes()).digest()!=hashlib.sha256((OUT/'assets/Samruddhi_Deshpande_CV.pdf').read_bytes()).digest():errors.append('Supplied CV was changed during build')
+for removed in ['Build it. Test it.','Learning goes','Backend contribution','reliable-transfer/','figma.com/proto/']:
+    if removed.lower() in text.lower():errors.append('Removed content remains: '+removed)
+if (OUT/'projects/reliable-transfer').exists():errors.append('Removed project page remains')
+if not (OUT/'assets/FRI_Strike_Zone_Poster.pdf').is_file():errors.append('Missing FRI poster download')
+for path,page in pages.items():
+    if 'contact' not in page.ids:errors.append('Missing contact section: '+str(path))
+    content=path.read_text()
+    if 'Connect on LinkedIn' not in content:errors.append('Missing contact LinkedIn link: '+str(path))
+
 
 def luminance(h):
     rgb=[int(h[i:i+2],16)/255 for i in (0,2,4)]

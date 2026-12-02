@@ -18,19 +18,19 @@ Open http://localhost:8000. The generated `dist/` directory also works as a stat
 ## Edit
 
 - `content/profile.yaml`: introduction, public contact details and accepted citation.
-- `content/projects.yaml`: all eight project stories, roles, captions, evidence and links.
+- `content/projects.yaml`: the project stories, roles, captions, evidence and links.
 - `content/experience.yaml`: education, teaching, service and professional experience.
 - `content/mentions.yaml`: dated external coverage.
 - `content/deployment.yaml`: the GitHub Pages base path used by the custom 404.
 - `site/assets/site.css` and `site.js`: presentation and progressive enhancement.
-- `tools/build.py`: semantic page templates, three schematic SVGs and the curated public CV.
+- `tools/build.py`: semantic page templates, page layouts and the supplied CV asset.
 - `content/assets.json`: photograph origins. Original source archives are intentionally excluded.
 
-Run the build after editing. The public CV is generated from curated public content, never from the private application CV. Keep its research disclosure limits intact. The ProVJoes photo is captioned as a composite, and BT2's board is labeled as an in-event snapshot.
+Run the build after editing. The CV download is the exact PDF supplied by Samruddhi for publication. Replace site/assets/Samruddhi_Deshpande_CV.pdf to update it; the build copies it without rewriting. Other page prose retains the agreed research disclosure limits. The ProVJoes photo is captioned as a composite, and BT2's board is labeled as an in-event snapshot.
 
 ## Pages
 
-Home, Research, Publications, Projects, Experience, Teaching & Service, Mentions, About, eight project stories, a custom 404 and a two-page public CV. Navigation and project content work without JavaScript. JavaScript adds the mobile menu and category filters. Images open at full size through ordinary links.
+Home, Research, Publications, Projects, Experience, Teaching & Service, Mentions, About, nine project stories, a custom 404 and the supplied CV. Navigation and project content work without JavaScript. JavaScript adds the mobile menu and category filters. Images open at full size through ordinary links.
 
 ## GitHub Pages
 
@@ -42,7 +42,7 @@ The reviewed replacement is merged into `main` and deployed. Pages uses **GitHub
 
 The project's default URL is configured with `base_path: /Samruddhi_Deshpande/` in `content/deployment.yaml`. For a user site or custom domain, use `/`. Page links and assets are relative and support either location.
 
-To publish changes, merge the reviewed source into `main`, open **Actions → Build and deploy GitHub Pages → Run workflow**, select `main`, and run it. The workflow builds the site and public CV, checks local links and disclosure boundaries, and deploys the generated `dist/` artifact. Publishing is manual; a source commit alone does not update the live site.
+To publish changes, merge the reviewed source into `main`, open **Actions → Build and deploy GitHub Pages → Run workflow**, select `main`, and run it. The workflow builds the site and copies the supplied CV, checks local links and disclosure boundaries, and deploys the generated `dist/` artifact. Publishing is manual; a source commit alone does not update the live site.
 
 Desktop and mobile layouts were reviewed at 1440px and 390px. The preview-only capture harness is excluded from the published source and build.
 

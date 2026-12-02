@@ -1,52 +1,80 @@
 professional:
-  - date: May–July 2024
-    title: Soapbox SA
-    role: Software engineering intern · Cape Town, South Africa
-    text: Full-stack development for a donation platform, including multi-currency services, REST APIs, receipt generation and goal tracking. Worked with engineers and designers through code reviews, Jira and Figma.
-    link: projects/soapbox/
-    label: Read the internship story
-  - date: April 2023–present
-    title: Binghamton University Undergraduate Admissions
-    role: Senior tour guide
-    text: Introduce prospective students and families to campus, train new tour guides, and help visitors navigate the university. Explaining a place clearly to people who are new to it is a different kind of teaching.
-  - date: May–August 2023
-    title: Binghamton University New Student Program
-    role: Orientation advisor
-    text: Supported incoming students as they settled into university life, introducing academic resources, student services and campus programs.
+- date: May–July 2024
+  title: Soapbox SA
+  role: Software engineering intern · Cape Town, South Africa
+  text: I worked across a React, Node.js, Express and MongoDB donation platform, implementing donation APIs, cached
+    currency-rate services, receipts and goal-tracking data models while participating in code reviews and coordinating
+    tasks through Jira.
+  link: projects/soapbox/
+  label: Read the internship story
+- date: April 2023–present
+  title: Binghamton University Undergraduate Admissions
+  role: Senior tour guide
+  text: I lead campus tours for prospective students and families, including international visitors, and help train
+    new tour guides through interviews and feedback. The role involves explaining Binghamton’s academic and campus
+    resources while adapting the tour to the people in the group.
+- date: May–August 2023
+  title: Binghamton University New Student Program
+  role: Orientation advisor
+  text: I supported incoming students during orientation, led sessions introducing academic resources and student
+    services, and helped students navigate the transition into Binghamton’s campus community.
 teaching:
-  - date: August 2025–present
-    title: Capture the Flag Club
-    role: Co-lead · Binghamton University
-    text: Hands-on instruction in Linux tools, GDB, Ghidra, memory organization, software vulnerabilities and cryptography. I also teach embedded fundamentals with the TI MSPM0L2228 LaunchPad, including GPIO, interrupts and timers.
-    extra: I am developing an attack-reproduction curriculum around the 2026 eCTF secure-storage system so students can connect implementation choices to concrete security outcomes.
-  - date: August–December 2024
-    title: First-year Research Immersion
-    role: Peer mentor · Image and Acoustic Signals Analysis
-    text: Mentored undergraduate researchers in Python, computer vision, Linux and technical troubleshooting. I also coordinated an IT support initiative with five peer mentors to help maintain research workstations and resolve software and cloud-storage issues.
-  - date: January–May 2023
-    title: Girls Who Code
-    role: Teaching instructor
-    text: Taught 20 middle and high school students in a 10-week Python game-development curriculum. Sessions covered programming fundamentals, debugging and game logic, with individualized help as students built their projects.
+- date: August 2025–present
+  title: Capture the Flag Club
+  role: Co-lead · Binghamton University
+  text: I develop and deliver hands-on sessions covering Linux tools, GDB, Ghidra, memory organization, format-string
+    vulnerabilities, buffer overflows and cryptography. For embedded sessions, I use the TI MSPM0L2228 LaunchPad
+    to teach GPIO, interrupts, timers and capture mode, connecting those peripherals to hardware-security experiments.
+  extra: I am developing an attack-reproduction curriculum around the 2026 eCTF secure-storage system, where students
+    can examine a protocol, identify an implementation weakness and explain which defensive check should prevent
+    it.
+- date: August–December 2024
+  title: First-year Research Immersion
+  role: Peer mentor · Image and Acoustic Signals Analysis
+  text: I mentored undergraduate researchers in Python, computer vision and Linux in the Image and Acoustic Signals
+    Analysis stream. I also coordinated an IT-support effort with five peer mentors, helping maintain Linux workstations
+    and troubleshoot software and cloud-storage problems that interrupted research work.
+- date: January–May 2023
+  title: Girls Who Code
+  role: Teaching instructor
+  text: I taught 20 middle and high school students through a ten-week Python game-development curriculum. The sessions
+    combined programming fundamentals with game logic and debugging, with individual help as students worked through
+    their own projects.
+- date: From February 2023
+  title: CARES Advocates · EACH1 TEACH1
+  role: Mathematics tutor
+  text: Provided individual mathematics tutoring for an eighth-grade student, preparing lessons, monitoring progress
+    and communicating with the student’s family.
 service:
-  - date: '2026'
-    title: CISSE Paper Review Committee
-    role: Selected member
-    text: Selected to review submitted manuscripts for technical quality, methodological rigor, relevance and clarity.
-  - date: January–May 2024
-    title: Alpha Omega Epsilon · Psi Chapter
-    role: Professional development chair
-    text: Organized résumé preparation, interview practice, networking and career-planning activities, including elevator-pitch and LinkedIn workshops.
+- date: '2026'
+  title: CISSE Paper Review Committee
+  role: Selected member
+  text: Selected to review submitted manuscripts for technical quality, methodological rigor, relevance and clarity.
+- date: January–May 2024
+  title: Alpha Omega Epsilon · Psi Chapter
+  role: Professional development chair
+  text: Organized résumé preparation, interview practice, networking and career-planning activities, including elevator-pitch
+    and LinkedIn workshops.
+- date: October 2022–December 2024
+  title: Society of Automotive Engineers
+  role: Treasurer
+  text: Managed a semester budget and tracked materials and equipment for Formula and Baja vehicle projects.
+- date: August–December 2022
+  title: Emerging Leaders Program
+  role: Business and entrepreneurship community member
+  text: Helped organize a community job fair, connecting campus participants with employment opportunities in the
+    Binghamton community.
 education:
-  - title: M.S. in Computer Science
-    institution: Binghamton University, SUNY
-    details: Accelerated master's program · Cybersecurity concentration
-    date: Expected December 2026
-  - title: B.S. in Computer Science
-    institution: Binghamton University, SUNY
-    details: Thomas J. Watson College of Engineering and Applied Science
-    date: December 2025
+- title: M.S. in Computer Science
+  institution: Binghamton University, SUNY
+  details: Accelerated master's program · Cybersecurity concentration
+  date: Expected December 2026
+- title: B.S. in Computer Science
+  institution: Binghamton University, SUNY
+  details: Thomas J. Watson College of Engineering and Applied Science
+  date: December 2025
 awards:
-  - Grace Hopper Celebration Conference Scholarship · Binghamton University · March 2026
-  - Fleishman Center Professional Development Fund · September 2026
-  - Dean's Scholarship · Binghamton University · 2022–2025
-  - Summer Scholars and Artists Program Research Award · February 2023
+- Grace Hopper Celebration Conference Scholarship · Binghamton University · March 2026
+- Fleishman Center Professional Development Fund · September 2026
+- Dean's Scholarship · Binghamton University · 2022–2025
+- Summer Scholars and Artists Program Research Award · February 2023

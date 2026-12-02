@@ -1,191 +1,350 @@
 - slug: ectf-2026
-  title: 'MITRE eCTF 2026'
+  title: MITRE eCTF 2026
   category: Security
   period: January–April 2026
   role: Co-lead · Bing NonceSense
-  summary: Secure embedded file storage, adversarial protocol analysis, and a second season of learning together.
+  summary: Co-leading secure-storage firmware development and protocol attacks on TI microcontrollers, with 24 flags
+    captured across eight teams through my exploit tooling.
   image: ectf-2026.webp
   alt: Binghamton's 2026 eCTF team in a classroom
   caption: Binghamton's Bing NonceSense team, 2026.
-  intro: I co-led Binghamton’s Bing NonceSense team in the MITRE Embedded Capture the Flag competition, with faculty advisor Aravind Prakash. We designed a secure file-storage system, then tested competing implementations during the attack phase.
+  intro: After joining Binghamton’s first eCTF team in 2025, I returned as a co-lead of Bing NonceSense for the
+    2026 competition. Under Dr. Aravind Prakash’s supervision, I worked on a secure embedded file-storage system
+    and then developed tooling to test the authentication and authorization decisions in competing designs.
   sections:
-    - heading: My contribution
-      paragraphs:
-        - I worked on security-critical firmware checks, peer authentication, and Python tooling for UART and TCP communication. This included constant-time PIN comparison, redundant permission checks and strict packet-length validation.
-        - On offense, I analyzed competing file-transfer protocols for authentication and authorization failures, developed exploit tooling, and built a multi-board man-in-the-middle testbed to inspect and modify device traffic. I also investigated deterministic-IV AES-GCM failures that enabled authenticated-message forgery.
-    - heading: Individual work, team result
-      paragraphs:
-        - My tooling captured 24 flags across eight competing teams. Across the whole team, Bing NonceSense captured 57 flags from 14 targets and placed 13th internationally out of 161 teams, finishing first in New York State.
-        - Our firmware withstood the software attack phase. The season brought both successful defenses and useful lessons from hardware attacks, which became part of our retrospective on competition-based security education.
-    - heading: From competition to teaching
-      paragraphs:
-        - The most useful outcome extended beyond the scoreboard. I am developing an attack-reproduction curriculum so new club members can connect secure-design choices with the failures those choices prevent.
+  - heading: Designing secure storage on a microcontroller
+    paragraphs:
+    - Our system ran on TI MSPM0L2228 microcontrollers, where file operations and communication with peer devices
+      had to enforce the same access-control rules. I worked on authenticated encryption, HKDF session-key derivation
+      and peer authentication over UART and TCP, alongside the firmware checks that decided whether an operation
+      should proceed.
+    - 'The defensive work included PBKDF2-HMAC-SHA256 PIN verification, constant-time comparison, redundant permission
+      checks and strict packet-length validation. These checks address different failure modes: a valid packet still
+      needs authorization, a correct PIN comparison should not reveal information through timing, and malformed
+      input should be rejected before it reaches security-sensitive processing.'
+  - heading: Investigating competing protocols
+    paragraphs:
+    - During the attack phase, I reverse-engineered message formats and used Python UART and TCP tools to exercise
+      competing implementations. I focused on places where the protocol’s apparent trust assumptions did not match
+      its implementation, including authentication checks and the permissions attached to file-transfer requests.
+    - 'I also built a multi-board man-in-the-middle testbed to intercept and modify live device traffic. One cryptographic
+      investigation involved a GCM forbidden attack against deterministic-IV AES-GCM: nonce reuse undermined the
+      relationship between encryption and authentication, allowing forged authenticated messages. The work required
+      connecting the cryptographic failure to the actual messages accepted by the target.'
+  - heading: My contribution and the team’s result
+    paragraphs:
+    - My exploit tooling captured 24 flags across eight competing teams, the highest individual total on our team.
+      Bing NonceSense captured 57 flags from 14 targets overall and finished 13th internationally out of 161 teams,
+      placing first in New York State. Our firmware withstood the software attack phase, while the hardware phase
+      exposed additional defensive challenges.
+    - This season also became my master’s termination project, Adversarial Analysis of Embedded Secure File Storage.
+      Together with Pratik Kamble, Arianna Carchi and Dr. Aravind Prakash, I contributed to an accepted CISSE retrospective
+      on what the competition taught us about implementation, adversarial testing and security education.
   links:
-    - label: Accepted CISSE retrospective
-      url: https://cisse.info/e/30th/academic-papers
-    - label: University team feature
-      url: https://www.binghamton.edu/news/story/6312/binghamton-university-student-team-scores-high-in-global-cybersecurity-competition
+  - label: Accepted CISSE retrospective
+    url: https://cisse.info/e/30th/academic-papers
+  - label: University team feature
+    url: https://www.binghamton.edu/news/story/6312/binghamton-university-student-team-scores-high-in-global-cybersecurity-competition
 - slug: shadow-roles
   title: AWS Shadow Roles
   category: Security
   period: July–December 2025
   role: Independent cloud security project
-  summary: Following model code across AWS service boundaries to understand the permissions it inherits.
+  summary: A controlled SageMaker supply-chain study connecting execution-role permissions, S3 marker writes, CloudTrail
+    evidence, CloudWatch alarms and SNS notifications.
   image: shadow-roles.svg
   alt: Model code runs with a SageMaker role, accesses S3, and produces audit events
   caption: A simplified diagram of the controlled study, reconstructed from my project reports.
-  intro: In this course project, I reproduced an existing AWS SageMaker privilege-abuse pattern in a controlled environment. The question was how externally supplied model code can use the permissions of its inference execution role.
+  intro: I built this independent cloud-security project to understand what happens when imported model code runs
+    with the permissions of its AWS SageMaker execution role. Rather than stop at demonstrating access, I followed
+    the activity through the audit logs and built a detection and mitigation workflow around the same experiment.
   sections:
-    - heading: Follow the execution role
-      paragraphs:
-        - I deployed a lightweight Hugging Face model with a custom inference handler. With an overly permissive SageMaker role, code inside the inference container could enumerate S3 buckets and write benign marker objects where that role had access.
-        - The exercise made the trust boundary concrete. Reviewing a model’s output alone does not explain what its imported inference code can do with the surrounding cloud identity.
-    - heading: Trace the behavior
-      paragraphs:
-        - I used CloudTrail and CloudWatch to trace the cross-service activity and explored alerts for unexpected access. Benign marker writes made the behavior observable without changing application data.
-    - heading: Reduce the exposed permissions
-      paragraphs:
-        - My mitigation work combined bucket-scoped IAM permissions, inference-code review, trusted-model validation, and alerts for anomalous cross-service access. The project reproduced and studied an existing finding; it did not establish a new AWS vulnerability.
+  - heading: Reproducing the role-permission problem
+    paragraphs:
+    - I deployed a lightweight Hugging Face model with a custom inference.py handler in a controlled SageMaker environment.
+      The handler ran inside the inference container with the identity of its assigned execution role, so the role’s
+      IAM policy determined which AWS operations the imported code could perform.
+    - With deliberately broad permissions, the code could enumerate S3 buckets and create benign marker objects
+      in buckets accessible to that role. Those marker writes provided a concrete way to observe cross-service access
+      without modifying application data. The project reproduced a previously described Shadow Roles pattern rather
+      than claiming a new AWS vulnerability.
+  - heading: Tracing the experiment through AWS telemetry
+    paragraphs:
+    - I enabled CloudTrail management and data-event logging to connect model and endpoint creation with the S3
+      activity produced by the inference code. CloudWatch metric filters turned relevant audit events into a custom
+      metric, which fed an alarm and an SNS email notification.
+    - 'This made the detection path testable from beginning to end: deploying the model produced an AWS API event,
+      the event matched a filter, the metric changed and the alarm generated a notification. I used the recorded
+      sequence to explain which role performed the action and how the access arose from the model-deployment workflow.'
+  - heading: Restricting access and adding decoy resources
+    paragraphs:
+    - The mitigation work replaced broad access with bucket-scoped permissions and examined the policies attached
+      to both the execution role and the target resources. I also evaluated model provenance checks and review of
+      imported inference code, because limiting permissions and reviewing what will execute address different parts
+      of the problem.
+    - I explored isolated decoy S3 resources as an additional signal for unexpected enumeration or access. The resulting
+      write-up separates the demonstrated marker-write behavior from broader risks such as account compromise, which
+      would require additional permissions and evidence.
   supporting:
     image: shadow-setup.webp
     alt: SageMaker setup screen showing creation of a new execution role
-    caption: Original project screenshot of the SageMaker setup and execution-role defaults. Account identifiers are excluded from the public assets.
+    caption: Original project screenshot of the SageMaker setup and execution-role defaults. Account identifiers
+      are excluded from the public assets.
   links: []
 - slug: ectf-2025
   title: MITRE eCTF 2025
   category: Security
   period: January–April 2025
   role: Red team member · Binghamton University
-  summary: A first season of firmware reverse engineering, protocol analysis, and embedded security.
+  summary: My first embedded-security competition, combining firmware reverse engineering, protocol analysis and
+    a reproducible hardware-security lab.
   image: ectf-2025.webp
   alt: Binghamton's 2025 eCTF team standing together indoors
   caption: Binghamton's first eCTF season, 2025.
-  intro: I joined Binghamton’s first MITRE eCTF team as a red team member. Our work connected firmware reverse engineering with questions about encryption, key storage and device-to-device trust.
+  intro: MITRE eCTF 2025 was both my first cybersecurity competition and Binghamton’s first season entering a team.
+    I joined the red team and began working through how a satellite-decoder design enforced its security requirements
+    in firmware, device communication and the hardware itself.
   sections:
-    - heading: Learning through implementation
-      paragraphs:
-        - I reverse-engineered competing firmware and communication formats to look for weaknesses in device authentication, timestamp validation and key management. I also evaluated the decoder’s physical attack surface and explored randomized timing as a defensive idea.
-    - heading: A foundation for the next season
-      paragraphs:
-        - Binghamton finished 26th internationally and second in New York State. The season gave me a practical foundation for co-leading our 2026 effort and teaching embedded security through the CTF club.
-        - The linked repository is a fork of the team’s shared work. It documents a collective competition effort rather than work authored entirely by me.
+  - heading: Connecting firmware behavior to protocol assumptions
+    paragraphs:
+    - I reverse-engineered competing firmware and communication formats to investigate encryption, key storage,
+      device authentication and timestamp validation. The task was to understand which inputs a device trusted and
+      then test whether those assumptions still held when the input came from an adversary.
+    - This involved reading implementation details alongside protocol behavior instead of treating an encryption
+      algorithm as the whole security boundary. Authentication, key handling and replay-related checks could each
+      change what an attacker was able to make a decoder accept.
+  - heading: Developing the hardware-security workflow
+    paragraphs:
+    - I evaluated the MAX78000FTHR decoder’s physical attack surface and worked with a reproducible ChipWhisperer
+      lab to explore fault injection and power analysis. I also examined randomized delay as a possible mitigation
+      for timing-related leakage, relating the defensive idea to the timing assumptions behind a physical attack.
+  - heading: Continuing into the following season
+    paragraphs:
+    - Our team finished 26th internationally and second in New York State. The season gave me the embedded-security
+      background I brought into co-leading eCTF 2026 and later teaching through the CTF club. The linked repository
+      contains shared team work; my role in that effort was red-team analysis and hardware-security investigation.
   links:
-    - label: Team repository fork
-      url: https://github.com/sammy170505/2025-ectf-bing
-    - label: University first-season feature
-      url: https://www.binghamton.edu/news/story/5661/binghamton-university-team-faces-students-from-around-the-world-in-hacker-competition/
+  - label: Team repository fork
+    url: https://github.com/sammy170505/2025-ectf-bing
+  - label: University first-season feature
+    url: https://www.binghamton.edu/news/story/5661/binghamton-university-team-faces-students-from-around-the-world-in-hacker-competition/
 - slug: provjoes
   title: ProVJoes · BT2
   category: Security
   period: October 2025 · New York, NY
   role: Blue team member · BT2
-  summary: Keeping services reachable while investigating suspicious traffic in a live defense competition.
+  summary: DNS and service-health investigation for BT2, correlating logs, active connections and packet captures
+    while keeping competition services reachable.
   image: provjoes-team.webp
   alt: ProVJoes competition group with Sammy added between two teammates
   caption: ProVJoes team, 2025. Composite photograph with me added to the group.
-  intro: As a member of BT2, I worked on service availability and network investigation during ProVJoes. The challenge was to keep legitimate traffic moving while understanding what the red team was doing.
+  intro: In the October 2025 ProVJoes competition in New York, I worked on the BT2 blue team, where keeping services
+    available and investigating suspicious traffic had to happen at the same time. My contribution focused on the
+    network evidence connecting service failures, legitimate monitoring traffic and red-team activity.
   sections:
-    - heading: Availability comes first
-      paragraphs:
-        - I checked DNS resolution, reviewed system and DNS logs, and verified Scorebot connectivity under restrictive firewall policies. A service had to be both running and reachable to be useful to the team.
-    - heading: Turn observations into shared evidence
-      paragraphs:
-        - I examined DNS queries, active connections and packet captures for suspicious patterns and protocol misuse. I shared indicators of compromise with the Linux, Windows and network defense teams so findings could inform their investigations.
+  - heading: Diagnosing availability under firewall constraints
+    paragraphs:
+    - I validated DNS resolution, reviewed system and DNS logs, and checked whether the Scorebot could reach the
+      services we were defending. A process could be running locally while still being unavailable to the scoring
+      system, so I worked through resolution and connectivity as well as the service itself.
+    - Restrictive firewall rules made that distinction especially relevant. The goal was to identify whether a failure
+      came from a service, its network path or a rule blocking expected traffic, while avoiding changes that would
+      interrupt other parts of the defense.
+  - heading: Correlating evidence across the blue team
+    paragraphs:
+    - I examined DNS queries, active connections and packet captures for suspicious communication patterns and protocol
+      misuse. I collected the relevant domains, IP addresses and connection details and passed those indicators
+      to the Linux, Windows and network teams so they could investigate the same activity in their own logs.
+    - The service board below is the snapshot taken during the event, with BT2 in the second column. It provides
+      context for the live defense environment rather than a final competition placing.
   supporting:
     image: provjoes-board.webp
     alt: In-event service board showing BT1, BT2, BT3 and BT4; BT2 is the second column
-    caption: The running service board during the event. Our team is BT2, the second column. This is an in-event snapshot, not a final leaderboard or placing.
+    caption: The running service board during the event. Our team is BT2, the second column. This is an in-event
+      snapshot, not a final leaderboard or placing.
   links: []
+- slug: polymorphic-detection
+  title: Polymorphic Malware Detection Lab
+  category: Security
+  period: June 2025
+  role: Independent controlled-VM security project
+  summary: Comparing a basic static detector with layered Shannon-entropy, pattern-matching and YARA analysis in
+    a controlled virtual machine.
+  image: detection-layers.svg
+  alt: A lab sample is analyzed with entropy, pattern matching and YARA signatures before findings are combined
+    in a report
+  caption: The analysis stages used in the lab; this diagram summarizes the detector structure.
+  intro: I built this controlled-VM project to examine how changes to a program’s static representation affect detection.
+    The defensive part of the work compared a basic entropy-and-pattern detector with a second tool that combined
+    those signals with YARA signatures and consolidated the findings in JSON reports.
+  sections:
+  - heading: Comparing complementary static signals
+    paragraphs:
+    - Shannon entropy provided a measure of byte-level randomness, while regular expressions looked for suspicious
+      code patterns. I added YARA rules to the second detector so it could identify structural markers that were
+      not captured by those first two checks.
+    - 'The detector called hybrid in the repository is still a static-analysis tool: the name refers to combining
+      several static signals, rather than mixing static analysis with runtime monitoring. This distinction matters
+      when describing what the experiment can detect.'
+  - heading: Interpreting the comparison
+    paragraphs:
+    - One recorded comparison showed a sample that the basic detector treated as clean while the layered detector
+      marked it suspicious through YARA. That result illustrates a specific gap in the first detector; it does not
+      establish a general detection rate across malware families.
+    - The project helped me compare the evidence produced by each analysis stage and understand why a single heuristic
+      can miss information that a complementary signature captures. The repository includes the detector source
+      and example reports from the lab.
+  links:
+  - label: Project repository and comparison
+    url: https://github.com/sammy170505/poly_virus
 - slug: strike-zone
   title: Automatic Strike Zone Detection
   category: Vision
   period: August 2022–December 2023
   role: Undergraduate researcher · FRI
-  summary: Combining ball detection, batter keypoints and perspective transformations for baseball video analysis.
+  summary: A seven-person FRI research project combining YOLO detection, batter pose estimation and homography to
+    analyze baseball strike zones.
   image: strike-zone.webp
   alt: Baseball video frame with detected people and body keypoints from the research poster
   caption: Pose-estimation example from our final FRI research poster, 2023.
-  intro: In Binghamton’s First-year Research Immersion program, I worked with a seven-member team in the Image and Acoustic Signals Analysis stream, mentored by Umur Ciftci. We explored a computer-vision pipeline for strike-zone analysis.
+  intro: I worked on Automatic Strike Zone Detection in Baseball through Binghamton’s First-year Research Immersion
+    program from 2022 to 2023, with faculty mentor Dr. Umur Ciftci. Our seven-person team investigated how ball
+    detection, batter keypoints and camera geometry could be combined to analyze a pitch from baseball video.
   sections:
-    - heading: Start with the data
-      paragraphs:
-        - I collected and annotated 220 baseball images in Roboflow and prepared training, validation and test sets. I fine-tuned a pretrained YOLO detector in Google Colab and compared training runs.
-    - heading: Connect detection with geometry
-      paragraphs:
-        - The team’s pipeline combined ball detection, batter keypoints and perspective transformations. This required us to connect image coordinates to the geometry of the batter and home plate rather than treat an object detector as the whole solution.
-    - heading: Present, then return as a mentor
-      paragraphs:
-        - We presented a proposal poster in Fall 2022 and a final research poster in Fall 2023. I later returned to the same research stream as a peer mentor, helping students with Python, computer vision, Linux and troubleshooting.
-        - Team members were Hannah Apenteng, Ameil Cherisme, Samruddhi Deshpande, Scott Gersten, Brianna Jules, Cody Musial and Ethan Wofse.
+  - heading: Preparing data and training the detector
+    paragraphs:
+    - I collected and annotated 220 baseball images in Roboflow, then organized them into training, validation and
+      test sets with YOLO-formatted labels. I fine-tuned a pretrained detector on a Google Colab GPU and compared
+      55- and 100-epoch training runs.
+    - Across those runs, validation mAP at an intersection-over-union threshold of 0.5 increased from 0.464 to 0.610.
+      That number measures the detector’s validation performance; evaluating an entire strike-zone decision also
+      requires checking the pose estimates, camera transformation and pitch interpretation.
+  - heading: Estimating the strike zone from the camera view
+    paragraphs:
+    - The project combined YOLO-family detection with batter keypoints and perspective transformations. Pose information
+      helped describe the batter, while the home-plate geometry provided a reference for the zone. Our final poster
+      documents the team’s YOLOv8 and Ultralytics pipeline and shows example detection and pose-estimation outputs.
+    - A camera’s two-dimensional view introduces skew, so the team explored a homographic transformation and rotation-based
+      adjustment instead of using an axis-aligned image box as the complete zone. The poster brings those stages
+      together with visual comparisons from game footage.
+  - heading: Presenting the research
+    paragraphs:
+    - We presented a proposal poster in Fall 2022 and a final poster in Fall 2023. The full final poster is available
+      below as both a preview and a PDF download, including the methodology, figures, example comparisons and references.
+    - My collaborators were Hannah Apenteng, Ameil Cherisme, Scott Gersten, Brianna Jules, Cody Musial and Ethan
+      Wofse. I later returned to the Image and Acoustic Signals Analysis stream as a peer mentor, helping newer
+      researchers with Python, computer vision and Linux troubleshooting.
   supporting:
-    image: strike-zone-pipeline.webp
-    alt: Original poster diagram linking data collection, detection and homographic transformation to ball or strike analysis
-    caption: Our original poster's proposed processing pipeline. This is a methodology diagram, not a claim of deployment or umpire-level performance.
+    image: fri-poster.webp
+    alt: Full FRI poster titled Automatic Strike Zone Detection in Baseball, including methods, figures, results
+      and references
+    caption: Our Fall 2023 FRI poster, reproduced from the presentation you can download below.
   links: []
-- slug: reliable-transfer
-  title: Reliable File Transfer
-  category: Systems
-  period: 2025
-  role: Computer networks course project
-  summary: Making delivery explicit with sequence numbers, checksums, acknowledgments and retransmission.
-  image: reliable-transfer.svg
-  alt: Sender and receiver exchange data and acknowledgments, then retransmit a lost packet
-  caption: A simplified protocol diagram based on the project implementation.
-  intro: I implemented and compared TCP and reliable UDP file-transfer behavior in Python. The UDP version made reliability mechanisms explicit instead of relying on the transport to provide them.
+  downloads:
+  - file: FRI_Strike_Zone_Poster.pdf
+    label: Download the full FRI poster (PDF)
+- slug: binghamton-marketplace
+  title: Binghamton Marketplace / ShopBing
+  category: Apps
+  period: January 2023–May 2024
+  role: Software developer · Binghamton Tech Collective
+  summary: A team-built Flutter and Firebase marketplace for Binghamton students to buy and sell items across mobile
+    and web.
+  image: marketplace-team.webp
+  alt: The Binghamton Marketplace team working together with laptops in the engineering design laboratory
+  caption: The Binghamton Marketplace team, photographed during development.
+  intro: I worked on Binghamton Marketplace, also known as ShopBing, with the Binghamton Tech Collective team from
+    January 2023 to May 2024. The project gave students a campus-focused place to buy and sell items, with a shared
+    application built for both mobile devices and web browsers.
   sections:
-    - heading: What reliable delivery needs
-      paragraphs:
-        - The implementation used sequence numbers, checksums, duplicate handling and acknowledgments to track delivery. Retransmission and fast-retransmit behavior helped recover when packets did not arrive as expected.
-    - heading: Measure within the experiment
-      paragraphs:
-        - I tested the implementations locally and documented their behavior in a course report. The results belong to that local setup; I do not treat them as a general performance comparison between TCP and UDP.
-  links: []
+  - heading: Building a cross-platform student marketplace
+    paragraphs:
+    - I contributed to the application using Flutter and Firebase. Flutter supported the shared cross-platform interface,
+      while Firebase authentication and real-time data services supported user accounts and the information behind
+      the marketplace.
+    - This was a team development effort, so my work involved integrating changes into a shared application rather
+      than building an isolated demo. The student-facing buying and selling workflow brought interface behavior,
+      user identity and stored data into the same project.
+  - heading: Working toward a campus launch
+    paragraphs:
+    - ShopBing was introduced publicly as a marketplace for Binghamton students. The team photograph above shows
+      the people working on the application, and the team repository provides the shared source context.
+    - My LinkedIn project record describes the Flutter and Firebase work. I keep those contributions separate from
+      the ownership of every feature in the shared repository.
+  links:
+  - label: Team repository
+    url: https://github.com/Binghamton-Tech-Collective/Binghamton-Marketplace
+  - label: Project on LinkedIn
+    url: https://www.linkedin.com/in/sammy05/
 - slug: vibecheck
   title: VibeCheck
   category: Apps
   period: BigRedHacks · Cornell · 2024
   role: Backend and authentication · Team of four
-  summary: A hackathon prototype for sharing an emotional check-in through a simple, expressive interface.
+  summary: Backend and authentication work for a four-person React Native and Expo emotional check-in app built
+    at Cornell’s BigRedHacks.
   image: vibecheck-team.webp
   alt: The four-person VibeCheck team beside their project at BigRedHacks
   caption: Our VibeCheck team at BigRedHacks, Cornell University. Photograph shared by teammate David Ponce.
-  intro: David Ponce, Luis Ramón, Johnathan Persaud and I built VibeCheck during BigRedHacks at Cornell. We wanted to make an emotional check-in feel approachable through emoji and a lightweight sharing experience.
+  intro: David Ponce, Luis Ramón, Johnathan Persaud and I built VibeCheck during BigRedHacks at Cornell in October
+    2024. We wanted friends to be able to share a quick emotional check-in through an expressive interface, and
+    I worked on the backend and authentication integration that supported the app.
   sections:
-    - heading: My contribution
-      paragraphs:
-        - I worked on backend and authentication integration. The prototype used a React Native and Expo client, a Node.js and Express backend, MongoDB, and Clerk authentication.
-    - heading: A focused prototype
-      paragraphs:
-        - VibeCheck was a hackathon prototype, not a validated mental-health tool. The repository also describes future ideas; those plans are separate from the features we built at the event.
+  - heading: Connecting the client, API and user identity
+    paragraphs:
+    - The app used React Native with Expo for its cross-platform client, Node.js and Express for backend routes,
+      MongoDB for persistence and Clerk for authentication. My work focused on the backend and connecting authentication
+      to the application, so the interface could operate with a user identity rather than treating each interaction
+      as anonymous.
+    - That meant coordinating the client’s expectations with the API and persistence layer while the rest of the
+      team built the interface. The repository records our implementation and the integration work completed during
+      the hackathon.
+  - heading: Keeping the hackathon scope manageable
+    paragraphs:
+    - The core idea was an emoji-based check-in experience that friends could understand quickly. Building it as
+      a four-person team over a hackathon weekend required us to connect the authentication, application state and
+      backend early enough to demonstrate the experience together.
+    - The repository also contains ideas for later development. The work shown here is the prototype we built at
+      the event, rather than a claim that every proposed feature or a clinically validated mental-health service
+      was completed.
   links:
-    - label: Project repository
-      url: https://github.com/sammy170505/VibeCheck
-    - label: Backend contribution
-      url: https://github.com/sammy170505/VibeCheck/commit/df22c59437462e2b1055a861e79e11c2827ca0a6
-    - label: Teammate's event post
-      url: https://www.linkedin.com/posts/david-ponce22_reflecting-on-my-time-at-big-red-hacks-cornell-activity-7260388861703327744-qM5n
+  - label: Project repository
+    url: https://github.com/sammy170505/VibeCheck
+  - label: Teammate's event post
+    url: https://www.linkedin.com/posts/david-ponce22_reflecting-on-my-time-at-big-red-hacks-cornell-activity-7260388861703327744-qM5n
 - slug: soapbox
-  title: A Donation Platform in Cape Town
+  title: Soapbox SA Donation Platform
   category: Apps
   period: May–July 2024 · South Africa
   role: Software engineering intern · Soapbox SA
-  summary: Full-stack donation flows, multi-currency services and collaborative product development.
-  image: donation-flow.svg
-  alt: Donation flow from currency choice to donation, receipt and goal tracking
-  caption: A schematic of the donation platform's workflow, based on my internship work. This is not an interface screenshot.
-  intro: During my internship at Soapbox SA in Cape Town, I worked on a donation platform with a team of engineers and designers. My work covered the application stack and the services supporting donation flows.
+  summary: Full-stack work on a MERN donation platform, including cached exchange rates, donation APIs, receipt
+    generation and MongoDB data models.
+  image: soapbox-team.webp
+  alt: Sammy with the Soapbox SA internship team in Cape Town
+  caption: The Soapbox SA internship team in Cape Town, South Africa, 2024.
+  intro: During my software engineering internship at Soapbox SA in Cape Town from May to July 2024, I worked with
+    a team developing a donation platform. My contribution crossed the React interface and the Node.js, Express
+    and MongoDB services behind donation, receipt and campaign-goal workflows.
   sections:
-    - heading: Across the stack
-      paragraphs:
-        - I worked with React, Node.js, Express and MongoDB on donation flows, REST APIs, receipt generation and goal tracking. I also developed a currency exchange service that cached external rates and refreshed them on a schedule.
-    - heading: Work that fits the product
-      paragraphs:
-        - I collaborated through Jira and Figma, participated in code reviews, and debugged issues across the stack. The experience made implementation and design coordination part of the same task.
-    - heading: Shared project, clear attribution
-      paragraphs:
-        - The public repository is a fork of the team's donation platform. It provides development context; it is not presented here as a currently running production demo.
+  - heading: Implementing donation and currency services
+    paragraphs:
+    - I worked on REST APIs for multi-currency donations, receipt generation and goal tracking, with structured
+      MongoDB schemas for the data those flows needed. A donation touched several parts of the application, so the
+      API responses and stored records had to remain consistent with what the interface displayed.
+    - I also developed a currency exchange service using externally supplied rates. The service cached those rates
+      and refreshed them on a schedule, allowing the application to reuse a recent rate instead of depending on
+      a fresh external request for every donation interaction.
+  - heading: Working across a shared codebase
+    paragraphs:
+    - The stack combined React with Node.js and Express, backed by MongoDB. I debugged issues across those layers,
+      participated in code reviews and coordinated tasks with remote engineers and designers through Jira.
+    - The internship followed an intensive full-stack bootcamp in Cape Town, where I had built a cooking-blog application.
+      Working on the donation platform meant applying those skills to an existing team’s product requirements and
+      implementation decisions.
+  - heading: Project materials
+    paragraphs:
+    - The photograph above is our actual internship team. The linked repository is my fork of the shared donation-platform
+      code and provides the development context for the work described here.
   links:
-    - label: Donation platform repository fork
-      url: https://github.com/sammy170505/fanplastic-donation-page
-    - label: Team design prototype on Figma
-      url: https://www.figma.com/proto/FaXl4preZqCI5sD3yGyAOJ/Mockup?node-id=1-1902&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A1902
+  - label: Donation platform repository fork
+    url: https://github.com/sammy170505/fanplastic-donation-page

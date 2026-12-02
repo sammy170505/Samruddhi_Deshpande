@@ -1,0 +1,11 @@
+- title: Pantry Tracker
+  text: A Next.js and Material UI application backed by Firestore, with item search, quantity updates and deletion
+    when an item’s quantity reaches zero.
+  url: https://github.com/sammy170505/pantryTracker
+- title: AI Customer Support Prototype
+  text: A Next.js API route that passes conversation history to an OpenAI model and streams response text to the
+    client through a ReadableStream.
+  url: https://github.com/sammy170505/customer-support
+- title: US Cyber Open Write-ups
+  text: Write-ups from Season V, covering the challenge investigations and solutions recorded in my public repository.
+  url: https://github.com/sammy170505/SeasonV_us_cyber_open_writeups

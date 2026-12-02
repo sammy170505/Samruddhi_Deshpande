@@ -214,3 +214,8 @@ No text fields or submission form are implemented. Contact is a direct email lin
 - Don't fabricate photographs or interface screenshots to fill missing evidence.
 - Don't hide copy behind scroll-triggered entrances or add bouncing decoration.
 - Don't introduce a terminal aesthetic or a second type family into this system.
+
+
+### Contact and project-content revision
+
+The shared footer is now explicitly named Contact and has the `contact` anchor target. Say hello and Contact navigation links scroll to it. Email and LinkedIn appear together, with a bordered email-copy control and a polite status message for success or clipboard failure. Project prose uses connected technical explanations rather than promotional fragments. Project detail pages may include a full-poster preview with a PDF download. Actual team photographs replace the Soapbox schematic and illustrate Binghamton Marketplace. The palette and typography remain unchanged.
