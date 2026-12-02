@@ -31,7 +31,7 @@ b.publications=publications
 
 role_photos={'Soapbox SA':('soapbox-team.webp','Sammy with her Soapbox SA internship team in Cape Town','Soapbox SA internship team · Cape Town, 2024.'),'Capture the Flag Club':('ectf-2026.webp','Binghamton’s 2026 eCTF team','Bing NonceSense · MITRE eCTF 2026.'),'First-year Research Immersion':('strike-zone.webp','Pose estimation from the final FRI research poster','Computer-vision research from the Image and Acoustic Signals Analysis stream.')}
 role_photos.update({
-    'Binghamton University Undergraduate Admissions':('campus-tour.webp','Sammy standing with a Campus Tours sign','Senior tour guide · Binghamton University.'),
+    'Binghamton University Undergraduate Admissions':('campus-tour-retouched.webp','Sammy standing with a Campus Tours sign','Senior tour guide · Binghamton University.'),
     'Binghamton University New Student Program':('orientation-advisor.webp','Sammy wearing her Binghamton orientation staff shirt and name badge','Orientation advisor · Binghamton University.'),
     'Girls Who Code':('girls-who-code.webp','Sammy with the Girls Who Code group','Girls Who Code · Teaching and mentoring.'),
     'Alpha Omega Epsilon · Psi Chapter':('aoe-chapter.webp','The Alpha Omega Epsilon Psi chapter together in matching chapter shirts','Alpha Omega Epsilon · Psi Chapter.'),
@@ -47,7 +47,7 @@ def experience_items(items,root='../'):
         photo=role_photos.get(x['title'])
         if photo:
             extra_class=''
-            if photo[0]=='campus-tour.webp':extra_class=' portrait-role tour-role'
+            if photo[0]=='campus-tour-retouched.webp':extra_class=' portrait-role tour-role'
             if photo[0]=='orientation-advisor.webp':extra_class=' portrait-role orientation-role'
             media=F(root,*photo)
             if photo[0]=='sae-go-karts.webp':
@@ -65,7 +65,7 @@ def experience():
 b.experience=experience
 
 def mentions():
-    photos=[('ectf-2026.webp','Binghamton’s 2026 eCTF team','Bing NonceSense · 2026.'),None,('ectf-2026.webp','Binghamton’s eCTF team in its second season','MITRE eCTF · 2026 team.'),('ectf-2025.webp','Binghamton’s first MITRE eCTF team','MITRE eCTF · 2025 team.'),('vibecheck-team.webp','The VibeCheck team at Cornell’s BigRedHacks','VibeCheck · BigRedHacks, Cornell.')]
+    photos=[None,None,('ectf-2026.webp','Binghamton’s eCTF team in its second season','MITRE eCTF · 2026 team.'),('ectf-2025.webp','Binghamton’s first MITRE eCTF team','MITRE eCTF · 2025 team.'),('vibecheck-team.webp','The VibeCheck team at Cornell’s BigRedHacks','VibeCheck · BigRedHacks, Cornell.')]
     rows=[]
     for x,photo in zip(b.MENTIONS,photos):
         media=F('../',*photo) if photo else ''

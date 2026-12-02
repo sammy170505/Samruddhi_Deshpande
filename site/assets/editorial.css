@@ -54,7 +54,7 @@ img[src$="ectf-2026.webp"],img[src$="ectf-2025.webp"],img[src$="soapbox-team.web
 .project-row.diagram{padding:32px;background:var(--ice)}.project-row[hidden]{display:none!important}
 .filters{margin-bottom:18px}.filter{min-height:44px;border-radius:4px}.filter[aria-pressed=true]{background:var(--orange);color:var(--navy);border-color:var(--orange)}
 .mentions-list{display:block}.mention,.mention:first-child{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:0;margin-bottom:48px;border:0}
-.mention:nth-child(even){grid-template-columns:1fr 1.05fr}.mention:nth-child(even)>figure{order:2}.mention figure,.mention:first-child figure{margin:0}.mention:not(:has(figure)){display:block;padding:32px;background:var(--ice)}
+.mention:nth-child(even){grid-template-columns:1fr 1.05fr}.mention:nth-child(even)>figure{order:2}.mention figure,.mention:first-child figure{margin:0}.mention:not(:has(figure)),.mention:first-child:not(:has(figure)){display:block;padding:32px;background:var(--ice)}
 .mention:not(:has(figure)) article{max-width:94ch}.mention h2{font:400 2rem/1.22 Editorial,serif}.mention img{aspect-ratio:auto;object-fit:contain}
 .about-layout{grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}.about-layout .measure{max-width:none}.about-layout .candid-frame img{aspect-ratio:1;object-fit:cover}
 .education-photos{gap:48px}.degree-frame{padding:0;background:none}.education-photos article:nth-child(2) .degree-frame{background:none}
