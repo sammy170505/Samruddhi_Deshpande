@@ -219,3 +219,7 @@ No text fields or submission form are implemented. Contact is a direct email lin
 ### Contact and project-content revision
 
 The shared footer is now explicitly named Contact and has the `contact` anchor target. Say hello and Contact navigation links scroll to it. Email and LinkedIn appear together, with a bordered email-copy control and a polite status message for success or clipboard failure. Project prose uses connected technical explanations rather than promotional fragments. Project detail pages may include a full-poster preview with a PDF download. Actual team photographs replace the Soapbox schematic and illustrate Binghamton Marketplace. The palette and typography remain unchanged.
+
+
+## Approved editorial design, December 2026
+The approved design uses Noto Serif Display headings, broader continuous reading chapters, dawn-blue body surfaces and navy feature bands, with tangerine primary actions. One shared navy contact component fixes sizing across pages; the email address itself copies to the clipboard and announces success without an extra button. The undergraduate, master's and Grace Hopper Celebration photographs are included in About. Additional software and write-ups are removed from Projects. Existing FRI teaching imagery and the complete poster presentation remain unchanged. The user approved applying this design to the live GitHub Pages site.

@@ -38,14 +38,3 @@ filterButtons.forEach(button => button.addEventListener('click', () => {
     : `Showing ${visible} ${selection === 'Apps' ? 'app' : selection.toLowerCase()} ${visible === 1 ? 'project' : 'projects'}.`;
 }));
 
-
-document.querySelector('[data-copy-email]')?.addEventListener('click', async event => {
-  const button = event.currentTarget;
-  const status = document.querySelector('.copy-status');
-  try {
-    await navigator.clipboard.writeText(button.dataset.copyEmail);
-    status.textContent = 'Email address copied.';
-  } catch {
-    status.textContent = 'Select and copy the email address above, or use LinkedIn.';
-  }
-});

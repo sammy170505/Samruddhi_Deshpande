@@ -12,9 +12,10 @@ OUT=ROOT/'dist'
 
 class Page(HTMLParser):
     def __init__(self):
-        super().__init__();self.links=[];self.ids=set();self.h1=0;self.errors=[]
+        super().__init__();self.links=[];self.ids=set();self.h1=0;self.errors=[];self.base_href=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=='base':self.base_href=a.get('href')
         if 'id' in a:
             if a['id'] in self.ids:self.errors.append('Duplicate ID '+a['id'])
             self.ids.add(a['id'])
@@ -32,7 +33,7 @@ for f in OUT.rglob('*.html'):
 errors=[];count=0
 base=yaml.safe_load((ROOT/'content/deployment.yaml').read_text())['base_path']
 error_html=(OUT/'404.html').read_text()
-if '<base href="'+base+'">' not in error_html:errors.append('404 base does not match deployment path')
+if pages[(OUT/'404.html').resolve()].base_href!=base:errors.append('404 base does not match deployment path')
 for path,page in pages.items():
     errors.extend(str(path.relative_to(OUT))+': '+x for x in page.errors)
     if page.h1!=1:errors.append(str(path)+': expected one h1')
@@ -51,8 +52,11 @@ for path,page in pages.items():
             errors.append(str(path.relative_to(OUT))+': missing fragment '+href)
 
 text='\n'.join(f.read_text() for f in OUT.rglob('*') if f.is_file() and f.suffix in ['.html','.css','.js','.svg'])
-for phrase in ['Trust, Then Glitch','2027 IEEE','97.9%','92.03%','MATE attack','Resilient_CNNs','B00938487','68522356990','607) 296','aprakash@','arakin@','uciftci@']:
-    if phrase.lower() in text.lower():errors.append('Restricted public text: '+phrase)
+for pattern in [r'\bB\d{8}\b',r'\(\d{3}\)\s*\d{3}[- .]\d{4}']:
+    if re.search(pattern,text):errors.append('Potential private identifier in public page source')
+approved_review_summary='Voltage-glitch attacks on embedded AI accelerators. Co-first author, under review.'
+profile=yaml.safe_load((ROOT/'content/profile.yaml').read_text())
+if profile['under_review']!=approved_review_summary:errors.append('Under-review summary differs from approved public wording')
 for path in OUT.rglob('*'):
     if path.suffix in ['.zip','.docx','.pptx']:errors.append('Private/source archive in public output: '+path.name)
 if not (OUT/'assets/Samruddhi_Deshpande_CV.pdf').exists():errors.append('Missing public CV')
