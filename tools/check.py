@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Check generated navigation, fragments, assets and public disclosure boundaries."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
+import re
+import yaml
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'dist'
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__();self.links=[];self.ids=set();self.h1=0;self.errors=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if 'id' in a:
+            if a['id'] in self.ids:self.errors.append('Duplicate ID '+a['id'])
+            self.ids.add(a['id'])
+        if tag=='h1':self.h1+=1
+        if tag=='img' and not a.get('alt'):self.errors.append('Image without descriptive alt')
+        if tag in ['a','link','script','img']:
+            name='src' if tag in ['script','img'] else 'href'
+            if a.get(name):self.links.append(a[name])
+
+pages={}
+for f in OUT.rglob('*.html'):
+    if f.name.startswith('__'):continue
+    p=Page();p.feed(f.read_text());pages[f.resolve()]=p
+
+errors=[];count=0
+base=yaml.safe_load((ROOT/'content/deployment.yaml').read_text())['base_path']
+error_html=(OUT/'404.html').read_text()
+if '<base href="'+base+'">' not in error_html:errors.append('404 base does not match deployment path')
+for path,page in pages.items():
+    errors.extend(str(path.relative_to(OUT))+': '+x for x in page.errors)
+    if page.h1!=1:errors.append(str(path)+': expected one h1')
+    for href in page.links:
+        u=urlsplit(href)
+        if path.name=='404.html' and not u.scheme and not u.netloc:
+            from urllib.parse import urljoin
+            resolved=urljoin('https://example.invalid'+base,href)
+            if not urlsplit(resolved).path.startswith(base):errors.append('404 escapes configured project path: '+href)
+        if u.scheme or u.netloc:continue
+        count+=1
+        target=(path.parent/unquote(u.path)).resolve() if u.path else path
+        if target.is_dir():target=target/'index.html'
+        if not target.exists():errors.append(str(path.relative_to(OUT))+': missing '+href)
+        if u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
+            errors.append(str(path.relative_to(OUT))+': missing fragment '+href)
+
+text='\n'.join(f.read_text() for f in OUT.rglob('*') if f.is_file() and f.suffix in ['.html','.css','.js','.svg'])
+for phrase in ['Trust, Then Glitch','2027 IEEE','97.9%','92.03%','MATE attack','Resilient_CNNs','B00938487','68522356990','607) 296','aprakash@','arakin@','uciftci@']:
+    if phrase.lower() in text.lower():errors.append('Restricted public text: '+phrase)
+for path in OUT.rglob('*'):
+    if path.suffix in ['.zip','.docx','.pptx']:errors.append('Private/source archive in public output: '+path.name)
+if not (OUT/'assets/Samruddhi_Deshpande_CV.pdf').exists():errors.append('Missing public CV')
+
+def luminance(h):
+    rgb=[int(h[i:i+2],16)/255 for i in (0,2,4)]
+    return sum(v*w for v,w in zip([x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in rgb],[.2126,.7152,.0722]))
+ratios=[]
+for foreground in ['142d4e','334d68']:
+    for background in (['d6e7f4','e5f0f8','bdd5e7','f28c28'] if foreground=='142d4e' else ['d6e7f4','e5f0f8','bdd5e7']):
+        a,b=sorted([luminance(foreground),luminance(background)])
+        ratio=(b+.05)/(a+.05);ratios.append(ratio)
+        if ratio<4.5:errors.append(f'Contrast {foreground} on {background}: {ratio:.2f}')
+if errors:
+    print('\n'.join(errors));raise SystemExit(1)
+print(f'PASS: {len(pages)} HTML pages; {count} local links, fragments and assets; alt text; public disclosure scan; palette contrast minimum {min(ratios):.2f}:1.')

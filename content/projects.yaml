@@ -1,0 +1,191 @@
+- slug: ectf-2026
+  title: 'MITRE eCTF 2026'
+  category: Security
+  period: January–April 2026
+  role: Co-lead · Bing NonceSense
+  summary: Secure embedded file storage, adversarial protocol analysis, and a second season of learning together.
+  image: ectf-2026.webp
+  alt: Binghamton's 2026 eCTF team in a classroom
+  caption: Binghamton's Bing NonceSense team, 2026.
+  intro: I co-led Binghamton’s Bing NonceSense team in the MITRE Embedded Capture the Flag competition, with faculty advisor Aravind Prakash. We designed a secure file-storage system, then tested competing implementations during the attack phase.
+  sections:
+    - heading: My contribution
+      paragraphs:
+        - I worked on security-critical firmware checks, peer authentication, and Python tooling for UART and TCP communication. This included constant-time PIN comparison, redundant permission checks and strict packet-length validation.
+        - On offense, I analyzed competing file-transfer protocols for authentication and authorization failures, developed exploit tooling, and built a multi-board man-in-the-middle testbed to inspect and modify device traffic. I also investigated deterministic-IV AES-GCM failures that enabled authenticated-message forgery.
+    - heading: Individual work, team result
+      paragraphs:
+        - My tooling captured 24 flags across eight competing teams. Across the whole team, Bing NonceSense captured 57 flags from 14 targets and placed 13th internationally out of 161 teams, finishing first in New York State.
+        - Our firmware withstood the software attack phase. The season brought both successful defenses and useful lessons from hardware attacks, which became part of our retrospective on competition-based security education.
+    - heading: From competition to teaching
+      paragraphs:
+        - The most useful outcome extended beyond the scoreboard. I am developing an attack-reproduction curriculum so new club members can connect secure-design choices with the failures those choices prevent.
+  links:
+    - label: Accepted CISSE retrospective
+      url: https://cisse.info/e/30th/academic-papers
+    - label: University team feature
+      url: https://www.binghamton.edu/news/story/6312/binghamton-university-student-team-scores-high-in-global-cybersecurity-competition
+- slug: shadow-roles
+  title: AWS Shadow Roles
+  category: Security
+  period: July–December 2025
+  role: Independent cloud security project
+  summary: Following model code across AWS service boundaries to understand the permissions it inherits.
+  image: shadow-roles.svg
+  alt: Model code runs with a SageMaker role, accesses S3, and produces audit events
+  caption: A simplified diagram of the controlled study, reconstructed from my project reports.
+  intro: In this course project, I reproduced an existing AWS SageMaker privilege-abuse pattern in a controlled environment. The question was how externally supplied model code can use the permissions of its inference execution role.
+  sections:
+    - heading: Follow the execution role
+      paragraphs:
+        - I deployed a lightweight Hugging Face model with a custom inference handler. With an overly permissive SageMaker role, code inside the inference container could enumerate S3 buckets and write benign marker objects where that role had access.
+        - The exercise made the trust boundary concrete. Reviewing a model’s output alone does not explain what its imported inference code can do with the surrounding cloud identity.
+    - heading: Trace the behavior
+      paragraphs:
+        - I used CloudTrail and CloudWatch to trace the cross-service activity and explored alerts for unexpected access. Benign marker writes made the behavior observable without changing application data.
+    - heading: Reduce the exposed permissions
+      paragraphs:
+        - My mitigation work combined bucket-scoped IAM permissions, inference-code review, trusted-model validation, and alerts for anomalous cross-service access. The project reproduced and studied an existing finding; it did not establish a new AWS vulnerability.
+  supporting:
+    image: shadow-setup.webp
+    alt: SageMaker setup screen showing creation of a new execution role
+    caption: Original project screenshot of the SageMaker setup and execution-role defaults. Account identifiers are excluded from the public assets.
+  links: []
+- slug: ectf-2025
+  title: MITRE eCTF 2025
+  category: Security
+  period: January–April 2025
+  role: Red team member · Binghamton University
+  summary: A first season of firmware reverse engineering, protocol analysis, and embedded security.
+  image: ectf-2025.webp
+  alt: Binghamton's 2025 eCTF team standing together indoors
+  caption: Binghamton's first eCTF season, 2025.
+  intro: I joined Binghamton’s first MITRE eCTF team as a red team member. Our work connected firmware reverse engineering with questions about encryption, key storage and device-to-device trust.
+  sections:
+    - heading: Learning through implementation
+      paragraphs:
+        - I reverse-engineered competing firmware and communication formats to look for weaknesses in device authentication, timestamp validation and key management. I also evaluated the decoder’s physical attack surface and explored randomized timing as a defensive idea.
+    - heading: A foundation for the next season
+      paragraphs:
+        - Binghamton finished 26th internationally and second in New York State. The season gave me a practical foundation for co-leading our 2026 effort and teaching embedded security through the CTF club.
+        - The linked repository is a fork of the team’s shared work. It documents a collective competition effort rather than work authored entirely by me.
+  links:
+    - label: Team repository fork
+      url: https://github.com/sammy170505/2025-ectf-bing
+    - label: University first-season feature
+      url: https://www.binghamton.edu/news/story/5661/binghamton-university-team-faces-students-from-around-the-world-in-hacker-competition/
+- slug: provjoes
+  title: ProVJoes · BT2
+  category: Security
+  period: October 2025 · New York, NY
+  role: Blue team member · BT2
+  summary: Keeping services reachable while investigating suspicious traffic in a live defense competition.
+  image: provjoes-team.webp
+  alt: ProVJoes competition group with Sammy added between two teammates
+  caption: ProVJoes team, 2025. Composite photograph with me added to the group.
+  intro: As a member of BT2, I worked on service availability and network investigation during ProVJoes. The challenge was to keep legitimate traffic moving while understanding what the red team was doing.
+  sections:
+    - heading: Availability comes first
+      paragraphs:
+        - I checked DNS resolution, reviewed system and DNS logs, and verified Scorebot connectivity under restrictive firewall policies. A service had to be both running and reachable to be useful to the team.
+    - heading: Turn observations into shared evidence
+      paragraphs:
+        - I examined DNS queries, active connections and packet captures for suspicious patterns and protocol misuse. I shared indicators of compromise with the Linux, Windows and network defense teams so findings could inform their investigations.
+  supporting:
+    image: provjoes-board.webp
+    alt: In-event service board showing BT1, BT2, BT3 and BT4; BT2 is the second column
+    caption: The running service board during the event. Our team is BT2, the second column. This is an in-event snapshot, not a final leaderboard or placing.
+  links: []
+- slug: strike-zone
+  title: Automatic Strike Zone Detection
+  category: Vision
+  period: August 2022–December 2023
+  role: Undergraduate researcher · FRI
+  summary: Combining ball detection, batter keypoints and perspective transformations for baseball video analysis.
+  image: strike-zone.webp
+  alt: Baseball video frame with detected people and body keypoints from the research poster
+  caption: Pose-estimation example from our final FRI research poster, 2023.
+  intro: In Binghamton’s First-year Research Immersion program, I worked with a seven-member team in the Image and Acoustic Signals Analysis stream, mentored by Umur Ciftci. We explored a computer-vision pipeline for strike-zone analysis.
+  sections:
+    - heading: Start with the data
+      paragraphs:
+        - I collected and annotated 220 baseball images in Roboflow and prepared training, validation and test sets. I fine-tuned a pretrained YOLO detector in Google Colab and compared training runs.
+    - heading: Connect detection with geometry
+      paragraphs:
+        - The team’s pipeline combined ball detection, batter keypoints and perspective transformations. This required us to connect image coordinates to the geometry of the batter and home plate rather than treat an object detector as the whole solution.
+    - heading: Present, then return as a mentor
+      paragraphs:
+        - We presented a proposal poster in Fall 2022 and a final research poster in Fall 2023. I later returned to the same research stream as a peer mentor, helping students with Python, computer vision, Linux and troubleshooting.
+        - Team members were Hannah Apenteng, Ameil Cherisme, Samruddhi Deshpande, Scott Gersten, Brianna Jules, Cody Musial and Ethan Wofse.
+  supporting:
+    image: strike-zone-pipeline.webp
+    alt: Original poster diagram linking data collection, detection and homographic transformation to ball or strike analysis
+    caption: Our original poster's proposed processing pipeline. This is a methodology diagram, not a claim of deployment or umpire-level performance.
+  links: []
+- slug: reliable-transfer
+  title: Reliable File Transfer
+  category: Systems
+  period: 2025
+  role: Computer networks course project
+  summary: Making delivery explicit with sequence numbers, checksums, acknowledgments and retransmission.
+  image: reliable-transfer.svg
+  alt: Sender and receiver exchange data and acknowledgments, then retransmit a lost packet
+  caption: A simplified protocol diagram based on the project implementation.
+  intro: I implemented and compared TCP and reliable UDP file-transfer behavior in Python. The UDP version made reliability mechanisms explicit instead of relying on the transport to provide them.
+  sections:
+    - heading: What reliable delivery needs
+      paragraphs:
+        - The implementation used sequence numbers, checksums, duplicate handling and acknowledgments to track delivery. Retransmission and fast-retransmit behavior helped recover when packets did not arrive as expected.
+    - heading: Measure within the experiment
+      paragraphs:
+        - I tested the implementations locally and documented their behavior in a course report. The results belong to that local setup; I do not treat them as a general performance comparison between TCP and UDP.
+  links: []
+- slug: vibecheck
+  title: VibeCheck
+  category: Apps
+  period: BigRedHacks · Cornell · 2024
+  role: Backend and authentication · Team of four
+  summary: A hackathon prototype for sharing an emotional check-in through a simple, expressive interface.
+  image: vibecheck-team.webp
+  alt: The four-person VibeCheck team beside their project at BigRedHacks
+  caption: Our VibeCheck team at BigRedHacks, Cornell University. Photograph shared by teammate David Ponce.
+  intro: David Ponce, Luis Ramón, Johnathan Persaud and I built VibeCheck during BigRedHacks at Cornell. We wanted to make an emotional check-in feel approachable through emoji and a lightweight sharing experience.
+  sections:
+    - heading: My contribution
+      paragraphs:
+        - I worked on backend and authentication integration. The prototype used a React Native and Expo client, a Node.js and Express backend, MongoDB, and Clerk authentication.
+    - heading: A focused prototype
+      paragraphs:
+        - VibeCheck was a hackathon prototype, not a validated mental-health tool. The repository also describes future ideas; those plans are separate from the features we built at the event.
+  links:
+    - label: Project repository
+      url: https://github.com/sammy170505/VibeCheck
+    - label: Backend contribution
+      url: https://github.com/sammy170505/VibeCheck/commit/df22c59437462e2b1055a861e79e11c2827ca0a6
+    - label: Teammate's event post
+      url: https://www.linkedin.com/posts/david-ponce22_reflecting-on-my-time-at-big-red-hacks-cornell-activity-7260388861703327744-qM5n
+- slug: soapbox
+  title: A Donation Platform in Cape Town
+  category: Apps
+  period: May–July 2024 · South Africa
+  role: Software engineering intern · Soapbox SA
+  summary: Full-stack donation flows, multi-currency services and collaborative product development.
+  image: donation-flow.svg
+  alt: Donation flow from currency choice to donation, receipt and goal tracking
+  caption: A schematic of the donation platform's workflow, based on my internship work. This is not an interface screenshot.
+  intro: During my internship at Soapbox SA in Cape Town, I worked on a donation platform with a team of engineers and designers. My work covered the application stack and the services supporting donation flows.
+  sections:
+    - heading: Across the stack
+      paragraphs:
+        - I worked with React, Node.js, Express and MongoDB on donation flows, REST APIs, receipt generation and goal tracking. I also developed a currency exchange service that cached external rates and refreshed them on a schedule.
+    - heading: Work that fits the product
+      paragraphs:
+        - I collaborated through Jira and Figma, participated in code reviews, and debugged issues across the stack. The experience made implementation and design coordination part of the same task.
+    - heading: Shared project, clear attribution
+      paragraphs:
+        - The public repository is a fork of the team's donation platform. It provides development context; it is not presented here as a currently running production demo.
+  links:
+    - label: Donation platform repository fork
+      url: https://github.com/sammy170505/fanplastic-donation-page
+    - label: Team design prototype on Figma
+      url: https://www.figma.com/proto/FaXl4preZqCI5sD3yGyAOJ/Mockup?node-id=1-1902&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A1902
