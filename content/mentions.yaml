@@ -1,0 +1,30 @@
+- date: Updated November 11, 2026
+  datetime: '2026-11-11'
+  source: Binghamton University · School of Computing
+  title: Binghamton CTF
+  description: The university's CTF profile introduces the club and its competition work.
+  url: https://www.binghamton.edu/computer-science/about/binghamton-ctf/
+- date: October 25, 2026
+  datetime: '2026-10-25'
+  source: CISSE
+  title: Learning Through Competition
+  description: Official accepted-paper listing and abstract for our retrospective on the 2026 MITRE eCTF.
+  url: https://cisse.info/e/30th/academic-papers
+- date: June 8, 2026
+  datetime: '2026-06-08'
+  source: Binghamton University News
+  title: Binghamton University student team scores high in global cybersecurity competition
+  description: Coverage of our second eCTF season, including my reflections on the competition.
+  url: https://www.binghamton.edu/news/story/6312/binghamton-university-student-team-scores-high-in-global-cybersecurity-competition
+- date: June 27, 2025
+  datetime: '2025-06-27'
+  source: Binghamton University News
+  title: Binghamton University team faces students from around the world in hacker competition
+  description: A look at Binghamton's first MITRE eCTF season and the team behind it.
+  url: https://www.binghamton.edu/news/story/5661/binghamton-university-team-faces-students-from-around-the-world-in-hacker-competition/
+- date: '2024'
+  datetime: '2024'
+  source: David Ponce · LinkedIn
+  title: Building VibeCheck at BigRedHacks
+  description: A teammate's account of our Cornell hackathon project, with photographs of the team.
+  url: https://www.linkedin.com/posts/david-ponce22_reflecting-on-my-time-at-big-red-hacks-cornell-activity-7260388861703327744-qM5n

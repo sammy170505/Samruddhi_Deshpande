@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T02:54:35.887929+00:00",
+  "title": "Design System: Sammy's academic website",
+  "extensions": {
+    "colorMeta": {
+      "dawn": {
+        "role": "neutral",
+        "displayName": "Dawn Blue",
+        "tonalRamp": [
+          "oklch(15% 0.02539 240.67)",
+          "oklch(26.43% 0.02539 240.67)",
+          "oklch(37.86% 0.02539 240.67)",
+          "oklch(49.29% 0.02539 240.67)",
+          "oklch(60.71% 0.02539 240.67)",
+          "oklch(72.14% 0.02539 240.67)",
+          "oklch(83.57% 0.02539 240.67)",
+          "oklch(95% 0.02539 240.67)"
+        ],
+        "rampPurpose": "Synthesized OKLCH lightness samples for inspection only; not implemented surface tokens."
+      },
+      "navy": {
+        "role": "neutral",
+        "displayName": "Deep Navy",
+        "tonalRamp": [
+          "oklch(15% 0.06789 256.16)",
+          "oklch(26.43% 0.06789 256.16)",
+          "oklch(37.86% 0.06789 256.16)",
+          "oklch(49.29% 0.06789 256.16)",
+          "oklch(60.71% 0.06789 256.16)",
+          "oklch(72.14% 0.06789 256.16)",
+          "oklch(83.57% 0.06789 256.16)",
+          "oklch(95% 0.06789 256.16)"
+        ],
+        "rampPurpose": "Synthesized OKLCH lightness samples for inspection only; not implemented surface tokens."
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "tonalRamp": [
+          "oklch(15% 0.05555 250.20)",
+          "oklch(26.43% 0.05555 250.20)",
+          "oklch(37.86% 0.05555 250.20)",
+          "oklch(49.29% 0.05555 250.20)",
+          "oklch(60.71% 0.05555 250.20)",
+          "oklch(72.14% 0.05555 250.20)",
+          "oklch(83.57% 0.05555 250.20)",
+          "oklch(95% 0.05555 250.20)"
+        ],
+        "rampPurpose": "Synthesized OKLCH lightness samples for inspection only; not implemented surface tokens."
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Pale Blue Paper",
+        "tonalRamp": [
+          "oklch(15% 0.01595 239.11)",
+          "oklch(26.43% 0.01595 239.11)",
+          "oklch(37.86% 0.01595 239.11)",
+          "oklch(49.29% 0.01595 239.11)",
+          "oklch(60.71% 0.01595 239.11)",
+          "oklch(72.14% 0.01595 239.11)",
+          "oklch(83.57% 0.01595 239.11)",
+          "oklch(95% 0.01595 239.11)"
+        ],
+        "rampPurpose": "Synthesized OKLCH lightness samples for inspection only; not implemented surface tokens."
+      },
+      "blue": {
+        "role": "neutral",
+        "displayName": "Mid Blue",
+        "tonalRamp": [
+          "oklch(15% 0.03596 240.34)",
+          "oklch(26.43% 0.03596 240.34)",
+          "oklch(37.86% 0.03596 240.34)",
+          "oklch(49.29% 0.03596 240.34)",
+          "oklch(60.71% 0.03596 240.34)",
+          "oklch(72.14% 0.03596 240.34)",
+          "oklch(83.57% 0.03596 240.34)",
+          "oklch(95% 0.03596 240.34)"
+        ],
+        "rampPurpose": "Synthesized OKLCH lightness samples for inspection only; not implemented surface tokens."
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Blue Rule",
+        "tonalRamp": [
+          "oklch(15% 0.04387 241.85)",
+          "oklch(26.43% 0.04387 241.85)",
+          "oklch(37.86% 0.04387 241.85)",
+          "oklch(49.29% 0.04387 241.85)",
+          "oklch(60.71% 0.04387 241.85)",
+          "oklch(72.14% 0.04387 241.85)",
+          "oklch(83.57% 0.04387 241.85)",
+          "oklch(95% 0.04387 241.85)"
+        ],
+        "rampPurpose": "Synthesized OKLCH lightness samples for inspection only; not implemented surface tokens."
+      },
+      "orange": {
+        "role": "primary",
+        "displayName": "Tangerine",
+        "tonalRamp": [
+          "oklch(15% 0.16134 58.77)",
+          "oklch(26.43% 0.16134 58.77)",
+          "oklch(37.86% 0.16134 58.77)",
+          "oklch(49.29% 0.16134 58.77)",
+          "oklch(60.71% 0.16134 58.77)",
+          "oklch(72.14% 0.16134 58.77)",
+          "oklch(83.57% 0.16134 58.77)",
+          "oklch(95% 0.16134 58.77)"
+        ],
+        "rampPurpose": "Synthesized OKLCH lightness samples for inspection only; not implemented surface tokens."
+      },
+      "orange-hover": {
+        "role": "primary",
+        "displayName": "Tangerine Hover",
+        "tonalRamp": [
+          "oklch(15% 0.14294 64.25)",
+          "oklch(26.43% 0.14294 64.25)",
+          "oklch(37.86% 0.14294 64.25)",
+          "oklch(49.29% 0.14294 64.25)",
+          "oklch(60.71% 0.14294 64.25)",
+          "oklch(72.14% 0.14294 64.25)",
+          "oklch(83.57% 0.14294 64.25)",
+          "oklch(95% 0.14294 64.25)"
+        ],
+        "rampPurpose": "Synthesized OKLCH lightness samples for inspection only; not implemented surface tokens."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage full name; responsive overrides remain in source."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "General page headings."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Major section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Base third-level heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading copy; 16px at 580px and below."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Small context and metadata."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Bold action labels using inherited body size."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-depth",
+        "value": "0 14px 32px -14px #142d4e55",
+        "purpose": "Shared --shadow: paper photo frames and expanded mobile menu."
+      },
+      {
+        "name": "portrait-entrance-start",
+        "value": "0 22px 36px -12px #142d4e33",
+        "purpose": "Starting keyframe only, not an alternate surface elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Shared --ease for portrait settling and link arrows."
+      },
+      {
+        "name": "portrait-settle",
+        "value": "850ms var(--ease) both",
+        "purpose": "Visible portrait moves from translateY(-9px) rotate(3deg) to translateY(0) rotate(2deg)."
+      },
+      {
+        "name": "arrow-shift",
+        "value": "transform .25s var(--ease)",
+        "purpose": "Hover shifts link arrows by 3px horizontally."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation:none!important; transition:none!important; scroll-behavior:auto",
+        "purpose": "prefers-reduced-motion: reduce; scrolling rule applies to html."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-name",
+        "value": "360px",
+        "condition": "max-width"
+      },
+      {
+        "name": "stack",
+        "value": "580px",
+        "condition": "max-width"
+      },
+      {
+        "name": "mobile-navigation",
+        "value": "800px",
+        "condition": "max-width"
+      },
+      {
+        "name": "compact-desktop",
+        "value": "1050px",
+        "condition": "max-width"
+      },
+      {
+        "name": "wide-hero",
+        "value": "1400px",
+        "condition": "min-width"
+      }
+    ],
+    "focus": {
+      "value": "3px solid var(--navy)",
+      "offset": "5px",
+      "purpose": "All links, buttons and summary elements on :focus-visible."
+    },
+    "sources": [
+      "site/assets/site.css",
+      "site/assets/site.js",
+      "tools/build.py",
+      ".impeccable/direction.md"
+    ],
+    "sampleNotes": "Component examples preserve implemented styles and states. Category examples show static states; production filtering is supplied by site.js. No unimplemented card or text-field primitive is introduced."
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The tangerine action used for CV and email links.",
+      "html": "<a class=\"ds-button\" href=\"#cv\">View my CV (PDF)<svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 12h15m-6-6 6 6-6 6\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-button{font-family:'Noto Sans',sans-serif;color:var(--navy);line-height:1.7;display:inline-flex;align-items:center;justify-content:center;gap:.75rem;background:var(--orange);border:0;border-radius:7px;padding:.75rem 1.15rem;font-weight:700;text-decoration:none;min-height:48px}.ds-button:hover{background:#f6a249;text-decoration:none}.ds-button:focus-visible{outline:3px solid var(--navy);outline-offset:5px;}.ds-arrow{width:18px;height:18px;flex-shrink:0;transition:transform .25s var(--ease)}.ds-button:hover>.ds-arrow{transform:translateX(3px)}@media(prefers-reduced-motion:reduce){.ds-arrow{transition:none}}"
+    },
+    {
+      "name": "Outlined CV Link",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Restrained header action, distinct from the primary body CTA.",
+      "html": "<a class=\"ds-cv\" href=\"#cv\">CV</a>",
+      "css": ".ds-cv{font-family:'Noto Sans',sans-serif;color:var(--navy);line-height:1.7;display:inline-flex;font-size:.92rem;text-decoration:none;border:1px solid var(--navy);border-radius:6px;padding:.35rem .8rem}.ds-cv:hover{text-decoration:underline}.ds-cv:focus-visible{outline:3px solid var(--navy);outline-offset:5px;}"
+    },
+    {
+      "name": "Text Link with Arrow",
+      "kind": "custom",
+      "description": "Underlined reading link with a small horizontal hover response.",
+      "html": "<a class=\"ds-link\" href=\"#research\">Explore my research<svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 12h15m-6-6 6 6-6 6\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-link{font-family:'Noto Sans',sans-serif;color:var(--navy);line-height:1.7;display:inline-flex;align-items:center;gap:.55rem;text-underline-offset:.25em;text-decoration-thickness:1px}.ds-link:hover{text-decoration-thickness:2px}.ds-link:focus-visible{outline:3px solid var(--navy);outline-offset:5px;}.ds-arrow{width:18px;height:18px;flex-shrink:0;transition:transform .25s var(--ease)}.ds-link:hover>.ds-arrow{transform:translateX(3px)}@media(prefers-reduced-motion:reduce){.ds-arrow{transition:none}}"
+    },
+    {
+      "name": "Category Filter",
+      "kind": "chip",
+      "refersTo": "category-filter",
+      "description": "Actual project filter states; the selected button remains tangerine on hover.",
+      "html": "<div class=\"ds-filters\" role=\"group\" aria-label=\"Filter projects by category\"><button class=\"ds-filter\" type=\"button\" aria-pressed=\"true\">All</button><button class=\"ds-filter\" type=\"button\" aria-pressed=\"false\">Security</button><button class=\"ds-filter\" type=\"button\" aria-pressed=\"false\">Vision</button></div>",
+      "css": ".ds-filters{display:flex;gap:.65rem;flex-wrap:wrap}.ds-filter{font-family:'Noto Sans',sans-serif;color:var(--navy);line-height:1.7;font-size:17px;cursor:pointer;background:transparent;border:1px solid var(--navy);border-radius:6px;padding:.5rem .85rem;min-height:44px}.ds-filter[aria-pressed=true]{background:var(--orange);font-weight:700}.ds-filter:hover{background:var(--blue)}.ds-filter[aria-pressed=true]:hover{background:var(--orange)}.ds-filter:focus-visible{outline:3px solid var(--navy);outline-offset:5px;}@media(max-width:580px){.ds-filter{font-size:.88rem;padding:.4rem .65rem}}"
+    },
+    {
+      "name": "Main Navigation",
+      "kind": "nav",
+      "description": "Text navigation with a top-level current-page underline; mobile behavior is documented separately.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#research\">Research</a><a href=\"#publications\">Publications</a><a href=\"#projects\" aria-current=\"page\">Projects</a></nav>",
+      "css": ".ds-nav{font-family:'Noto Sans',sans-serif;color:var(--navy);line-height:1.7;display:flex;align-items:center;gap:1.6rem;font-size:.92rem}.ds-nav a{color:inherit;text-decoration:none;padding:.65rem 0;text-underline-offset:.25em}.ds-nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px}.ds-nav a:hover{text-decoration:underline}.ds-nav a:focus-visible{outline:3px solid var(--navy);outline-offset:5px;}@media(max-width:800px){.ds-nav{flex-wrap:wrap;gap:.5rem 1rem;font-size:.83rem}.ds-nav a{min-height:44px;display:flex;align-items:center}}"
+    },
+    {
+      "name": "Publication Reading Entry",
+      "kind": "custom",
+      "description": "A flat text-first preview, separated by a rule when repeated.",
+      "html": "<article class=\"ds-publication\"><h3><a href=\"#publication\">Learning Through Competition</a></h3><p>A retrospective on our 2026 MITRE eCTF experience.</p><p class=\"ds-small\">Accepted · CISSE 2026 · Co-first author</p></article>",
+      "css": ".ds-publication{font-family:'Noto Sans',sans-serif;color:var(--navy);line-height:1.7;padding:1.7rem 0 0;border-top:1px solid var(--rule)}.ds-publication h3{font-size:1.45rem;font-weight:700;line-height:1.18;letter-spacing:-.025em;margin:0 0 .65rem}.ds-publication p{margin:0 0 .65rem}.ds-publication .ds-small{font-size:.85rem;color:var(--ink-soft)}.ds-publication a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}.ds-publication a:hover{text-decoration-thickness:2px}.ds-publication a:focus-visible{outline:3px solid var(--navy);outline-offset:5px;}@media(max-width:580px){.ds-publication h3{font-size:1.3rem}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Dawn-blue academic portfolio",
+    "overview": "A quiet, approachable academic portfolio built around a continuous dawn-blue field, dark navy writing and small tangerine controls. Noto Sans gives the large introductions and long-form research stories a shared, direct voice. Real portraits, team photographs and clearly identified technical figures supply the human and evidential detail.\n\nThe visual rhythm comes from generous spacing, clear heading scales and thin rules. Most content remains on the page background; pale paper frames and soft offset shadows are reserved for personal photographs and the expanded mobile menu. This document records the implemented site, rather than a new visual direction.",
+    "keyCharacteristics": [
+      "Continuous blue canvas with readable navy text.",
+      "Bold, compact headings above relaxed reading copy.",
+      "Editorial rows and thin dividers rather than repeated raised cards.",
+      "Real imagery, with softly tilted paper frames for personal photographs.",
+      "Restrained motion and visible keyboard focus."
+    ],
+    "rules": [
+      {
+        "name": "The Navy Writing Rule",
+        "body": "Use navy for primary writing and control labels, with soft ink for secondary context. Tangerine is an action or selection fill, never body text; pale blue never carries white text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reading Surface Rule",
+        "body": "Keep ordinary reading content flat on the dawn-blue canvas. Reserve the shared soft shadow for paper-framed personal photographs and the expanded mobile menu.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Visible Content Rule",
+        "body": "Content is visible before animation. Reduced motion removes animations and transitions and disables smooth scrolling.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep primary text navy and secondary context in soft ink on the blue canvas.",
+      "Do use tangerine for primary actions and the selected project filter.",
+      "Do preserve generous section spacing, thin dividers and readable text measures.",
+      "Do use real photography and explicitly identified technical figures.",
+      "Do retain visible keyboard focus and the reduced-motion treatment.",
+      "Do stack reading layouts and media into a comfortable single column on narrow screens."
+    ],
+    "donts": [
+      "Don't use white text on pale blue or orange for body copy.",
+      "Don't turn ordinary reading rows into a wall of elevated cards.",
+      "Don't fabricate photographs or interface screenshots to fill missing evidence.",
+      "Don't hide copy behind scroll-triggered entrances or add bouncing decoration.",
+      "Don't introduce a terminal aesthetic or a second type family into this system."
+    ]
+  }
+}

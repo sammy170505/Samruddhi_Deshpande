@@ -1,0 +1,52 @@
+professional:
+  - date: May–July 2024
+    title: Soapbox SA
+    role: Software engineering intern · Cape Town, South Africa
+    text: Full-stack development for a donation platform, including multi-currency services, REST APIs, receipt generation and goal tracking. Worked with engineers and designers through code reviews, Jira and Figma.
+    link: projects/soapbox/
+    label: Read the internship story
+  - date: April 2023–present
+    title: Binghamton University Undergraduate Admissions
+    role: Senior tour guide
+    text: Introduce prospective students and families to campus, train new tour guides, and help visitors navigate the university. Explaining a place clearly to people who are new to it is a different kind of teaching.
+  - date: May–August 2023
+    title: Binghamton University New Student Program
+    role: Orientation advisor
+    text: Supported incoming students as they settled into university life, introducing academic resources, student services and campus programs.
+teaching:
+  - date: August 2025–present
+    title: Capture the Flag Club
+    role: Co-lead · Binghamton University
+    text: Hands-on instruction in Linux tools, GDB, Ghidra, memory organization, software vulnerabilities and cryptography. I also teach embedded fundamentals with the TI MSPM0L2228 LaunchPad, including GPIO, interrupts and timers.
+    extra: I am developing an attack-reproduction curriculum around the 2026 eCTF secure-storage system so students can connect implementation choices to concrete security outcomes.
+  - date: August–December 2024
+    title: First-year Research Immersion
+    role: Peer mentor · Image and Acoustic Signals Analysis
+    text: Mentored undergraduate researchers in Python, computer vision, Linux and technical troubleshooting. I also coordinated an IT support initiative with five peer mentors to help maintain research workstations and resolve software and cloud-storage issues.
+  - date: January–May 2023
+    title: Girls Who Code
+    role: Teaching instructor
+    text: Taught 20 middle and high school students in a 10-week Python game-development curriculum. Sessions covered programming fundamentals, debugging and game logic, with individualized help as students built their projects.
+service:
+  - date: '2026'
+    title: CISSE Paper Review Committee
+    role: Selected member
+    text: Selected to review submitted manuscripts for technical quality, methodological rigor, relevance and clarity.
+  - date: January–May 2024
+    title: Alpha Omega Epsilon · Psi Chapter
+    role: Professional development chair
+    text: Organized résumé preparation, interview practice, networking and career-planning activities, including elevator-pitch and LinkedIn workshops.
+education:
+  - title: M.S. in Computer Science
+    institution: Binghamton University, SUNY
+    details: Accelerated master's program · Cybersecurity concentration
+    date: Expected December 2026
+  - title: B.S. in Computer Science
+    institution: Binghamton University, SUNY
+    details: Thomas J. Watson College of Engineering and Applied Science
+    date: December 2025
+awards:
+  - Grace Hopper Celebration Conference Scholarship · Binghamton University · March 2026
+  - Fleishman Center Professional Development Fund · September 2026
+  - Dean's Scholarship · Binghamton University · 2022–2025
+  - Summer Scholars and Artists Program Research Award · February 2023
