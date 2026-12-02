@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build a portable, static academic website and its curated public CV."""
+"""Build the static academic website and copy the supplied CV."""
 from pathlib import Path
 import html
+import hashlib
 import json
 import shutil
 import yaml
@@ -21,6 +22,8 @@ def e(value):
     return html.escape(str(value), quote=True)
 
 def link(url, label, cls='text-link', arrow=True):
+    if url.endswith('assets/Samruddhi_Deshpande_CV.pdf'):
+        url += '?v=' + hashlib.sha256((ROOT / 'site/assets/Samruddhi_Deshpande_CV.pdf').read_bytes()).hexdigest()[:12]
     return f'<a class="{cls}" href="{e(url)}">{e(label)}{ARROW if arrow else ""}</a>'
 
 def image(root, name, alt, eager=False, cls=''):
@@ -38,13 +41,16 @@ def figure(root, name, alt, caption, cls='', eager=False):
 
 def shell(route, title, description, body):
     root = '../' * len([part for part in route.split('/') if part])
+    css_version = hashlib.sha256((ROOT / 'site/assets/site.css').read_bytes()).hexdigest()[:12]
+    js_version = hashlib.sha256((ROOT / 'site/assets/site.js').read_bytes()).hexdigest()[:12]
+    cv_version = hashlib.sha256((ROOT / 'site/assets/Samruddhi_Deshpande_CV.pdf').read_bytes()).hexdigest()[:12]
     nav = ''.join(f'<a href="{path if path.startswith(chr(35)) else root+path}" {"aria-current=page" if route == path else ""}>{label}</a>' for path,label in NAV)
     if route.startswith('projects/') and route != 'projects/':
         nav = nav.replace(f'href="{root}projects/" ', f'href="{root}projects/" aria-current="true" ')
     footer = f'''<footer class="site-footer" id="contact" tabindex="-1"><div class="wrap"><div class="footer-top"><div><h2>Contact</h2><p>For research, collaboration or questions about my work, you can reach me by email or LinkedIn.</p><div class="contact-methods"><a id="contact-email" href="mailto:{P['email']}">{P['email']}</a>{link(P['linkedin'],'Connect on LinkedIn')}</div><button class="copy-email" type="button" data-copy-email="{P['email']}">Copy email address</button><p class="small copy-status" role="status" aria-live="polite"></p></div><div><div class="footer-links">{link(P['github'],'GitHub',arrow=False)}{link(root+'assets/Samruddhi_Deshpande_CV.pdf','CV (PDF)',arrow=False)}</div><div class="footer-links">{link(root+'teaching/','Teaching & service',arrow=False)}{link(root+'mentions/','Mentions',arrow=False)}</div></div></div><div class="footer-bottom"><span>Samruddhi (Sammy) Deshpande · Binghamton, NY</span><a href="#top">Back to top</a></div></div></footer>'''
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#d6e7f4"><title>{e(title)} · Sammy Deshpande</title><meta name="description" content="{e(description)}"><meta property="og:title" content="{e(title)} · Sammy Deshpande"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="website"><link rel="icon" type="image/svg+xml" href="{root}assets/favicon.svg"><link rel="preload" href="{root}assets/noto-sans-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="{root}assets/site.css"><script src="{root}assets/site.js" defer></script></head>
-<body id="top"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a href="{root or './'}" class="brand" aria-label="Sammy — home">Sammy<span class="brand-dot" aria-hidden="true"></span></a><button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><span>Menu</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6"/></svg></button><nav id="site-nav" class="site-nav" aria-label="Main navigation">{nav}<a class="nav-cv" href="{root}assets/Samruddhi_Deshpande_CV.pdf">CV <span class="sr-only">PDF</span></a></nav></div></header><main id="main" class="wrap">{body}</main>{footer}</body></html>'''
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#d6e7f4"><title>{e(title)} · Sammy Deshpande</title><meta name="description" content="{e(description)}"><meta property="og:title" content="{e(title)} · Sammy Deshpande"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="website"><link rel="icon" type="image/svg+xml" href="{root}assets/favicon.svg"><link rel="preload" href="{root}assets/noto-sans-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="{root}assets/site.css?v={css_version}"><script src="{root}assets/site.js?v={js_version}" defer></script></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a href="{root or './'}" class="brand" aria-label="Sammy — home">Sammy<span class="brand-dot" aria-hidden="true"></span></a><button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><span>Menu</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6"/></svg></button><nav id="site-nav" class="site-nav" aria-label="Main navigation">{nav}<a class="nav-cv" href="{root}assets/Samruddhi_Deshpande_CV.pdf?v={cv_version}">CV <span class="sr-only">PDF</span></a></nav></div></header><main id="main" class="wrap">{body}</main>{footer}</body></html>'''
 
 def save(route, title, description, body):
     path = OUT / route / 'index.html'
