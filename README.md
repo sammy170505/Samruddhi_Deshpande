@@ -1,6 +1,6 @@
 # Samruddhi (Sammy) Deshpande
 
-A complete static academic portfolio, prepared for review before publishing to GitHub Pages. Research and security lead the homepage; apps follow. Dawn blue surfaces, navy writing and tangerine controls carry through all pages.
+A complete static academic portfolio published on GitHub Pages. Research and security lead the homepage; apps follow. Dawn blue surfaces, navy writing and tangerine controls carry through all pages.
 
 ## Run and build
 
@@ -34,14 +34,18 @@ Home, Research, Publications, Projects, Experience, Teaching & Service, Mentions
 
 ## GitHub Pages
 
-Target repository: `sammy170505/Samruddhi_Deshpande`. This package replaces the old template once the user approves it. No production deployment has been performed.
+Public repository: `sammy170505/Samruddhi_Deshpande`.
+
+Live website: https://sammy170505.github.io/Samruddhi_Deshpande/
+
+The reviewed replacement is merged into `main` and deployed. Pages uses **GitHub Actions** as its publishing source. The historical `gh-pages` branch is retained but is no longer the configured publishing source.
 
 The project's default URL is configured with `base_path: /Samruddhi_Deshpande/` in `content/deployment.yaml`. For a user site or custom domain, use `/`. Page links and assets are relative and support either location.
 
-After review, put these source files on a branch in the repository, review/merge the replacement, choose **GitHub Actions** as the Pages source, then manually run **Build and deploy GitHub Pages**. The workflow has only a manual trigger, so committing it does not publish the site. GitHub Pages availability for a private repository depends on the account's plan and settings.
+To publish changes, merge the reviewed source into `main`, open **Actions → Build and deploy GitHub Pages → Run workflow**, select `main`, and run it. The workflow builds the site and public CV, checks local links and disclosure boundaries, and deploys the generated `dist/` artifact. Publishing is manual; a source commit alone does not update the live site.
 
-The preview-only `tools/review.html` renders genuine 1440px and 390px iframe viewports for browser checks. It is not copied into a normal production build.
+Desktop and mobile layouts were reviewed at 1440px and 390px. The preview-only capture harness is excluded from the published source and build.
 
 ## Assets and fonts
 
-Photographs are supplied by Sammy or recovered from the documented team sources. See `content/assets.json`. Noto Sans is self-hosted; its license is in `site/assets/FONT-LICENSE.txt`. Full fonts under `tools/fonts/` make the PDF build portable. Diagrams are labeled as schematics, not application screenshots.
+Photographs are supplied by Sammy or recovered from the documented team sources. See `content/assets.json`. Noto Sans is self-hosted; its license is in `site/assets/FONT-LICENSE.txt`. PDF fonts under `tools/fonts/` make the PDF build portable. Diagrams are labeled as schematics, not application screenshots.
